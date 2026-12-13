@@ -1,0 +1,19 @@
+{
+  "name": "subtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SubTrack - Subscription Intelligence Platform",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,white \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "db:local": "node scripts/local-pg.mjs",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "db:migrate": "npm run db:migrate --prefix server",
+    "db:seed": "npm run db:seed --prefix server",
+    "db:generate": "npm run db:generate --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "embedded-postgres": "^19.0.0-beta.20"
+  }
+}
